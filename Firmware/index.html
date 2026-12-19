@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSpace I</title>
+</head>
+<body>
+    <h2>AuraSpace I - Launchpad</h2>
+    <p>State: <b id="st">Disarmed</b> | Throttle: <b id="tv">0</b></p>
+    <input type="range" min="0" max="200" value="0" id="thr">
+    <br>
+    <button id="arm" onclick="setArm(1)">Arm</button>
+    <button id="stop" onclick="eStop()">Stop</button>
+    <script>
+        let armed = 0;
+        let thr = 0;
+        const st = document.getElementById('st');
+        const tv = document.getElementById('tv');
+        const sl = document.getElementById('thr');
+
+        function send(){
+            fetch(`/cmd?t=${thr}&a=${armed}`).catch(()=>{});
+        }
+        function setArm(a) {
+            armed = a;
+            st.textContent = a?'Armed':'Disarmed';
+            send();
+        }
+        function eStop(){
+            armed = 0;
+            thr = 0;
+            sl.value = 0;
+            tv.textContent = 0;
+            st.textContent = "Disarmed";
+            send();
+        }
+
+        sl.oninput = () => {
+            thr = sl.value;
+            tv.textContent = thr;
+            send();
+        };
+
+        setInterval(()=> {
+            if(armed) send();
+        }, 300);
+    </script>
+</body>
+</html>
