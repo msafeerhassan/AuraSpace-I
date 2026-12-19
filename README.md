@@ -33,21 +33,29 @@ BOOM!! YOU JUST MADE A COOL DRONE :).
 
 ### Schematic Diagram: 
 
+<img width="937" height="655" alt="Screenshot 2026-12-19 151459" src="https://github.com/user-attachments/assets/6faf1562-c81f-4c3e-ab29-366580b67561" />
+
 ### 3D Model of Frame:
+
+<img width="573" height="541" alt="Screenshot 2026-12-18 190116" src="https://github.com/user-attachments/assets/026eac53-b43c-4177-bde5-f1f4531b19d8" />
 
 ### 3D Model of Assembly:
 
+<img width="885" height="508" alt="Screenshot 2026-12-19 124326" src="https://github.com/user-attachments/assets/f9062621-ab85-4910-b0b6-7aec901f8659" />
+
 ## Bill of Materials (BoM):
-part,qty,link,unit_price
-720 Brushed Coreless Motor with 55mm Propellers,4,https://epro.pk/product/720-brushed-motor-set-4pcs-7x20mm-coreless-motor-with-55mm-propellers/,3.62
-ESP32 NodeMCU WiFi Based Development Board,1,https://epro.pk/product/esp32-nodemcu-wifi-based-development-board/,4.16
-MPU6050 Analog Gyroscope Sensor 3 Axis,1,https://epro.pk/product/mpu6050-gy-521-3-axis-analog-gyroscope-sensor-in-pakistan/,1.77
-Rechargeable Li-Po Battery 3.7V 700mAh,1,https://epro.pk/product/rechargeable-li-po-battery-3-7v-700mah-in-pakistan/,1.09
-1N5819 Schottky Barrier Diode,4,https://epro.pk/product/1n5819-schottky-barrier-diode-low-forward-voltage-high-speed/,0.14
-6×8 Double Sided FR4 Veroboard,1,https://epro.pk/product/6x8-double-sided-fr4-veroboard-pcb-in-pakistan/,0.9
-TP4056 Lithium Battery Charging Board 1A Type C,1,https://epro.pk/product/tp4056-lithium-battery-charging-board-1a-type-c-in-pakistan/,0.18
-"IRLZ34N N-channel MOSFET – 55V, 30A, Logic Level TO-220 Power Transistor",4,https://lite.digilog.pk/products/irlz34n-n-channel-mosfet-55v-30a-logic-level-to-220-power-transistor,-
-10kΩ Pull-Down Resistor,4,Already Available,--
-Frame (ice cream sticks + rubber band + glue),-,Custom (Products Already Available),-
-Shipping (epro.pk + digilog.pk),-,-,2.53
-Total,-,-,14.4
+
+| Part | Qty | Link | Unit Price |
+| :--- | :---: | :--- | :---: |
+| 720 Brushed Coreless Motor with 55mm Propellers | 4 | [epro.pk](https://epro.pk/product/720-brushed-motor-set-4pcs-7x20mm-coreless-motor-with-55mm-propellers/) | 3.62 |
+| ESP32 NodeMCU WiFi Based Development Board | 1 | [epro.pk](https://epro.pk/product/esp32-nodemcu-wifi-based-development-board/) | 4.16 |
+| MPU6050 Analog Gyroscope Sensor 3 Axis | 1 | [epro.pk](https://epro.pk/product/mpu6050-gy-521-3-axis-analog-gyroscope-sensor-in-pakistan/) | 1.77 |
+| Rechargeable Li-Po Battery 3.7V 700mAh | 1 | [epro.pk](https://epro.pk/product/rechargeable-li-po-battery-3-7v-700mah-in-pakistan/) | 1.09 |
+| 1N5819 Schottky Barrier Diode | 4 | [epro.pk](https://epro.pk/product/1n5819-schottky-barrier-diode-low-forward-voltage-high-speed/) | 0.14 |
+| 6×8 Double Sided FR4 Veroboard | 1 | [epro.pk](https://epro.pk/product/6x8-double-sided-fr4-veroboard-pcb-in-pakistan/) | 0.9 |
+| TP4056 Lithium Battery Charging Board 1A Type C | 1 | [epro.pk](https://epro.pk/product/tp4056-lithium-battery-charging-board-1a-type-c-in-pakistan/) | 0.18 |
+| IRLZ34N N-channel MOSFET – 55V, 30A, Logic Level TO-220 Power Transistor | 4 | [digilog.pk](https://lite.digilog.pk/products/irlz34n-n-channel-mosfet-55v-30a-logic-level-to-220-power-transistor) | – |
+| 10kΩ Pull-Down Resistor | 4 | Already Available | -- |
+| Frame (ice cream sticks + rubber band + glue) | – | Custom (Products Already Available) | – |
+| Shipping (epro.pk + digilog.pk) | – | – | 2.53 |
+| **Total** | **–** | **–** | **14.4** |
