@@ -64,9 +64,9 @@ These are pre-build estimates. No parts have been weighed and no thrust test has
 
 ### Thrust
 
-| Case | Thrust per motor | Total thrust | Thrust-to-weight |
-|---|---|---|---|
-| Expected | 30 g | 120 g | 1.82 : 1 |
+| Thrust per motor | Total thrust | Thrust-to-weight |
+|---|---|---|
+| 30 g | 120 g | 1.82 : 1 |
 
 The 30 g figures come from a [buyer's estimate for a similar motor and propeller set](https://www.amazon.de/-/en/YoungRC-8520-Coreless-Propeller-Quadcopter/dp/B0BV6P4XYX), not a measurement of the motors used here.
 
