@@ -59,8 +59,8 @@ These are pre-build estimates. No parts have been weighed and no thrust test has
 | XT30 connector, mated pair | 1 | 1.7 g | [Published](https://vetco.net/products/vupn645_xt30_connector_male-female_pair) |
 | Cut veroboard and small components | - | 8.0 g | Estimate |
 | Wiring and solder | - | 4.0 g | Estimate |
-| 3D printed frame | 1 | 12.0 g | Estimate |
-| **All-up weight** | | **65.8 g** | |
+| 3D printed frame | 1 | 9.0 g | Estimate |
+| **All-up weight** | | **62.8 g** | |
 
 ### Thrust
 
