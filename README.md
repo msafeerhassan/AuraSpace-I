@@ -76,14 +76,17 @@ Gemini and Claude helped me with the Firmware.
 
 ### Schematic Diagram: 
 
+<img width="1273" height="831" alt="Screenshot 2026-12-24 201208" src="https://github.com/user-attachments/assets/e5c57bcf-77ab-49c0-bd83-a9be47d5184e" />
 
 
 ### 3D Model of Frame:
 
+<img width="722" height="515" alt="Screenshot 2026-12-25 105249" src="https://github.com/user-attachments/assets/ef8ba9d3-3541-43d6-a7e9-087d22f0ec9a" />
 
 
 ### 3D Model of Assembly:
 
+<img width="1138" height="625" alt="Screenshot 2026-12-25 114802" src="https://github.com/user-attachments/assets/d5b44961-7886-4dae-8110-a4e0ba92dcf0" />
 
 
 ## Weight vs Thrust (estimated)
