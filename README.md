@@ -56,7 +56,7 @@ BOOM!! YOU JUST MADE A COOL DRONE :).
 2. Tip the nose down: Pitch should be positive.
 3. If not, change swapXY, signX or signY at the top of the code.
 4. Arm, raise the throttle a little and tilt right: the right motors should speed up.
-5. Check that M1 and M3 Spin clockwise and M2 and M3 counter-clockwise.
+5. Check that M1 and M3 Spin clockwise and M2 and M4 counter-clockwise.
 
 **You need 2 CW and 2 CCW motors and propellers.**
  
