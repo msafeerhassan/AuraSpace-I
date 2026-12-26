@@ -8,43 +8,94 @@
 <body>
     <h2>AuraSpace I - Launchpad</h2>
     <p>State: <b id="st">Disarmed</b> | Throttle: <b id="tv">0</b></p>
-    <input type="range" min="0" max="200" value="0" id="thr">
-    <br>
+    <p>Roll: <b id="ra">0</b>&deg; | Pitch: <b id="pa">0</b>&deg;</p>
     <button id="arm" onclick="setArm(1)">Arm</button>
     <button id="stop" onclick="eStop()">Stop</button>
+    <p>Throttle (up / down)</p>
+    <input type="range" min="0" max="200" value="0" id="thr">
+    <p>Yaw (turn left / right)</p>
+    <input type="range" value="0" min="-100" max="100" id="yaw">
+    <p>Pitch (back / forward)</p>
+    <input type="range" min="-100" max="100" value="0" id="pitch">
+    <p>Roll (move left / right)</p>
+    <input type="range" min="-100" max="100" value="0" id="roll">
+    <br>
     <script>
         let armed = 0;
         let thr = 0;
+        let roll = 0;
+        let pitch = 0;
+        let yaw = 0;
+        let busy = false
         const st = document.getElementById('st');
         const tv = document.getElementById('tv');
         const sl = document.getElementById('thr');
 
-        function send(){
-            fetch(`/cmd?t=${thr}&a=${armed}`).catch(()=>{});
+        function send(force){
+            if(busy && !force) return;
+            busy = true;
+            const sentArm = armed;
+            fetch(`/cmd?t=${thr}&a=${armed}&r=${roll}&p=${pitch}&y=${yaw}`, {signal: AbortSignal.timeout(500)}).then(res => res.text()).then(txt => {
+                const [a, r, p, ok] = txt.split(',');
+                document.getElementById('ra').textContent = r;
+                document.getElementById('pa').textContent = p;
+                if(ok === '0') st.textContent = "MPU 6050 Not Found!";
+                else if (sentArm == 1 && a === "0") {
+                    disarm();
+                    st.textContent = "Disarmed (keep it level, throttle 0)";
+                }
+                else if (a === "1") st.textContent = "Armed";
+                else if (!armed && !st.textContent.startsWith('Disarmed'))
+                st.textContent = 'Disarmed';
+            }).catch(() => {}).finally(() => busy = false);
         }
-        function setArm(a) {
-            armed = a;
-            st.textContent = a?'Armed':'Disarmed';
-            send();
-        }
-        function eStop(){
+
+        function disarm() {
             armed = 0;
             thr = 0;
             sl.value = 0;
             tv.textContent = 0;
-            st.textContent = "Disarmed";
-            send();
+            st.textContent = 'Disarmed';
+        }
+        function setArm(a) {
+            if (a && thr != 0) {
+                st.textContent = "Set throttle to 0 first.";
+                return;
+            }
+            armed = a;
+            send(true);
+        }
+        function eStop(){
+            disarm();
+            send(true);
         }
 
         sl.oninput = () => {
             thr = sl.value;
             tv.textContent = thr;
-            send();
         };
 
-        setInterval(()=> {
-            if(armed) send();
-        }, 300);
+        function spring(id, set) {
+            const s = document.getElementById(id);
+            s.oninput = () => set(Number(s.value));
+            s.onchange = s.onpointerup = s.onpointercancel = s.ontouchend = () => {
+                s.value = 0;
+                set(0);
+            };
+        }
+
+        spring('yaw', v => yaw = v);
+        spring('pitch', v => pitch = v);
+        spring('roll', v => roll = v);
+
+        document.onvisibilitychange = () => {
+            if (document.hidden) eStop();
+        };
+
+        setInterval(() => {
+            send()
+        }, 100);
+
     </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ AuraSpace I is my first aerospace project. It is a simple, small, compact drone.
 
 ## Project Details
 
-This drone utilizes 4 propellers to generate upward lift against downward force of weight. ESP32 NodeMCU is being used as its main controller. Communication with drone for movement is also via the WiFi based in the ESP32. A gyro sensor MPU6050 is being used for improving it's functionality. To reduce weight and cost, 4 MOSFETS are being used instead of ESC. A 3.7V Lithium Recharagable Battery will be used to power this. Motors being used are 720 Coreless with 55 mm propellers. The frame is supposed to be made with icecream sticks for reduced cost and weight.
+This drone utilizes 4 propellers to generate upward lift against downward force of weight. ESP32 C3 SuperMini is being used as its main controller. Communication with drone for movement is via the WiFi based in the ESP32. A gyro sensor MPU6050 is being used for improving it's functionality, specifically making it self-levelling. To reduce weight and cost, 4 SI2300 MOSFETS are being used instead of ESC. A 3.7V 500mAh Lithium Recharagable Battery will be used to power this. Motors being used are 8520 Coreless with 75 mm propellers and the frame is 3D Printed.
 
 ## Funding
 
@@ -18,30 +18,73 @@ To begin my Aerospace Journey, there was a need for making a project simple enou
 
 ## How will it work?
 
-Firstly, the 3.7V will power all of the components including Motors, ESP32. Then, the firmware flashed inside ESP32 will begin a Web Page on Local IP Address and will create a WiFi Hotspot for connection. The Web Page will feature all of the controls of the drone including height, speed, movements. The MPU6050 will calibrate its zero offset and send data of roll, pitch and yaw to ESP32 over I2C. Then, the ESP32 will drive the Motors using IRLZ34N MOSFETs at 20kHz PWM. If the phone stops pinging drone for 1.5 seconds, all motors will shut off automatically to prevent uncontrolled movement and any collision.
+Firstly, the ESP32-C3 creates a WiFi hotspot and serves a web page to control drone (arm, stop, throttle, yaw, pitch and roll). The MPU6050 is calibrated at power on and sends tilt data to the ESP32 over I2C. The ESP32 combines it with commands from the web page and drives the motors through the MOSFETs using 20kHz PWM.
 
-# How to build this?
+For safety, it only arms with throttle at zero and drone nearly level. The motors shut off if the drone tips past 60 degrees, the MPU6050 stops responding or the phone stops sending commands for 1.5 seconds.
+
+## How to build this?
 
 1. Order all the components from either the link given or any other store.
 2. Wire them up as shown in Schematic Diagram.
-3. Make the frame out of Ice Cream Sticks using 3D Model given or 3D Print it.
-4. Flash the firmware inside ESP32, calibrate the constants for better results.
+3. 3D print the frame from CAD/Frame folder using PLA. Remove the supports after printing and it should weight approx. 9g.
+4. Flash the firmware inside ESP32.
+5. Do the props-off test, then fit the propellers.
 
 BOOM!! YOU JUST MADE A COOL DRONE :).
+
+## Wiring Notes
+
+- Power: Battery +ve straight goes to SuperMini 5V and to the +ve of every motor. Battery -ve goes to the GND. No regulator like HT7333 or XC6206 is used because of their low ouput current.
+- MPU6050: Mount it exactly flat for better calibration.
+- USB: Never connect USB while battery is connected.
+- Charging: Unplug the battery and charge it off the drone. Never leave it unattended and stop at 4.2V.
+
+## Flashing Steps
+
+1. Install the Arduino IDE.
+2. In File > Preferences > Additional Board Manager URLs, add `https://espressif.github.io/arduino-esp32/package_esp32_index.json`.
+3. In Boards Manager, install esp32 by Espressif Systems.
+4. Open `Firmware/code.ino`.
+5. Select Tools > Board > ESP32C3 Dev Module and set USB CDC On Boot to Enabled.
+6. Disconnect the battery, plug in USB, select the port and click Upload. If it fails, hold BOOT, tap RESET, release BOOT and try again.
+7. Unplug USB and connect the battery. Keep the drone still and level while it calibrates.
+8. On your phone, connect to the WiFi AuraSpace I (password @ur@$p@ce).
+9. Open `http://192.168.4.1` in the browser.
+
+## Props-off Test
+1. Tilt the right side down: Roll on the web page should be positive.
+2. Tip the nose down: Pitch should be positive.
+3. If not, change swapXY, signX or signY at the top of the code.
+4. Arm, raise the throttle a little and tilt right: the right motors should speed up.
+5. Check that M1 and M3 Spin clockwise and M2 and M3 counter-clockwise.
+
+**You need 2 CW and 2 CCW motors and propellers.**
+ 
+| Motor | Position | Spin | Pin |
+|---|---|---|---|
+| M1 | Front left | CW | GPIO0 |
+| M2 | Front right | CCW | GPIO1 |
+| M3 | Rear right | CW | GPIO3 |
+| M4 | Rear left | CCW | GPIO4 |
+
+
+## AI Disclosure
+
+Gemini and Claude helped me with the Firmware.
 
 ## Screenshots:
 
 ### Schematic Diagram: 
 
-<img width="937" height="655" alt="Screenshot 2026-12-19 151459" src="https://github.com/user-attachments/assets/6faf1562-c81f-4c3e-ab29-366580b67561" />
+
 
 ### 3D Model of Frame:
 
-<img width="573" height="541" alt="Screenshot 2026-12-18 190116" src="https://github.com/user-attachments/assets/026eac53-b43c-4177-bde5-f1f4531b19d8" />
+
 
 ### 3D Model of Assembly:
 
-<img width="885" height="508" alt="Screenshot 2026-12-19 124326" src="https://github.com/user-attachments/assets/f9062621-ab85-4910-b0b6-7aec901f8659" />
+
 
 ## Weight vs Thrust (estimated)
 
